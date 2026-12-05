@@ -33,11 +33,11 @@ describe('add()', function () {
 
   describe('invalid inputs', function () {
 
-    it('Case 6: add(MAX_INT, 1) should throw an error (exceeds safe integer range)', function () {
+    it('Case 6: add(MAX_INT, 1) should throw an error (return value exceeds safe integer range)', function () {
       expect(() => add(MAX_INT, 1)).to.throw();
     });
 
-    it('Case 7: add(MAX_INT, MAX_INT) should throw an error (exceeds safe integer range)', function () {
+    it('Case 7: add(MAX_INT, MAX_INT) should throw an error (return value exceeds safe integer range)', function () {
       expect(() => add(MAX_INT, MAX_INT)).to.throw();
     });
 
