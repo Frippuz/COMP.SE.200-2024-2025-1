@@ -44,4 +44,12 @@ describe('isEmpty', () => {
         const emptyArguments = (function () {return arguments}) (1, 2)
         expect(isEmpty(emptyArguments)).to.equal(false)
     })
+
+    it('check the performance with prototype objects', () => {
+        function protoTest() {}
+        expect(isEmpty(protoTest)).to.equal(true)
+
+        protoTest.prototype.prop = 1
+        expect(isEmpty(protoTest.prototype)).to.equal(false)
+    })
 })

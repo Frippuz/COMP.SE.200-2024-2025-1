@@ -25,7 +25,7 @@ describe('isBuffer', () => {
     })
 
 
-    it('return false for missing exports/module', async () => {
+    it('return false when Buffer is unavailable', async () => {
         const testBuffer = Buffer.from('hello')
         globalThis.Buffer = undefined
 
