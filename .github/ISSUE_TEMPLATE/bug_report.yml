@@ -58,7 +58,7 @@ body:
   - type: dropdown
     id: severity
     attributes:
-      label: Severity
+      label: Severity (See test plan ANNEX B)
       options:
         - "1: Minor issue that does not impact the use of store e.g. cosmetic fault"
         - "2: Limited impact on users or business, e.g. slow or challenging use, mistakes in non-essential filtering."
