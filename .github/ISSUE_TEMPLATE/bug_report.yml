@@ -1,0 +1,87 @@
+name: Bug Report
+description: Report a defect in the library.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: "One-sentence description: what breaks, where, and under what condition. Function call with used parameters."
+      placeholder: "e.g. add(0.1, 0.2) returns 0.30000000000000004 instead of 0.3"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Go to '...'
+        2. Click on '...'
+        3. Observe the error
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What should have happened.
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Behavior
+      description: What happened instead. Quote the exact error text.
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: |
+        - **OS:** [e.g., macOS 14, Windows 11]
+        - **Browser:** [e.g., Chrome 126, Safari 17]
+        - **App Version:** [e.g., v2.4.1, or 165fc6a]
+        - **Environment:** [ci / production / local]
+
+  - type: textarea
+    id: introduced-in
+    attributes:
+      label: Introduced In
+      description: First version or commit where the bug appears, if known.
+      placeholder: '"Worked in 165fc6a, broken in 02db723" is enough — it tells the engineer where to look.'
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - "1: Minor issue that does not impact the use of store e.g. cosmetic fault"
+        - "2: Limited impact on users or business, e.g. slow or challenging use, mistakes in non-essential filtering."
+        - "3: Noticeable impact on users or business e.g. incorrect search results, unavailable payment options."
+        - "4: Significant financial loss, e.g. incorrect pricing on multiple customers, or producers not being able to add products to the store."
+        - "5: Severe impact on business e.g. data leak, or store operation shutdown."
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      placeholder: |
+        - Screenshot or screen recording:
+        - Console error, stack trace, or failed network call (request ID):
+        - Relevant logs:
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Additional Context
+      placeholder: |
+        - Frequency (always / intermittent / once)
+        - Links to related issues or PRs
+        - Recent changes that may be related
