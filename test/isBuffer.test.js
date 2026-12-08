@@ -1,5 +1,4 @@
 import {expect} from 'chai'
-import isBuffer from '../src/isBuffer.js'
 
 describe('isBuffer', () => {
 
