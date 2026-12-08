@@ -9,13 +9,17 @@ describe('isBuffer', () => {
     })
 
     it('return true for Buffer', async () => {
-        const {default: isBuffer} = await import(`../src/isBuffer.js?case=withBuffer`)
+        const {default: isBuffer} = await import(`../src/isBuffer.js?case=Buffer1`)
         expect(isBuffer(Buffer.from('hello'))).to.equal(true)
+    })
+
+    it('return true for Buffer', async () => {
+        const {default: isBuffer} = await import(`../src/isBuffer.js?case=Buffer1a`)
         expect(isBuffer(Buffer.alloc(2))).to.equal(true)
     })
 
     it('return false for non-Buffer values', async () => {
-        const {default: isBuffer} = await import(`../src/isBuffer.js?case=nonBuffer`)
+        const {default: isBuffer} = await import(`../src/isBuffer.js?case=Buffer2`)
         expect(isBuffer(new Uint8Array(2))).to.equal(false)
         expect(isBuffer({})).to.equal(false)
         expect(isBuffer('hello')).to.equal(false)
@@ -28,7 +32,7 @@ describe('isBuffer', () => {
         const testBuffer = Buffer.from('hello')
         globalThis.Buffer = undefined
 
-        const {default: isBuffer} = await import('../src/isBuffer.js?case=noBuffer')
+        const {default: isBuffer} = await import('../src/isBuffer.js?case=Buffer3')
         expect(isBuffer(testBuffer)).to.equal(false)
     })
 
