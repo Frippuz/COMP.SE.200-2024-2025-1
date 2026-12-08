@@ -8,12 +8,12 @@ describe('isBuffer', () => {
         globalThis.Buffer = originalBuffer
     })
 
-    it('return true for Buffer', async () => {
+    it('return true for Buffer using string', async () => {
         const {default: isBuffer} = await import(`../src/isBuffer.js?case=Buffer1`)
         expect(isBuffer(Buffer.from('hello'))).to.equal(true)
     })
 
-    it('return true for Buffer', async () => {
+    it('return true for Buffer using int', async () => {
         const {default: isBuffer} = await import(`../src/isBuffer.js?case=Buffer1a`)
         expect(isBuffer(Buffer.alloc(2))).to.equal(true)
     })
