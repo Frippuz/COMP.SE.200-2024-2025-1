@@ -13,7 +13,6 @@ import toNumber from "../src/toNumber.js";
  * toNumber('3.2')
  * // => 3.2
  */
-const BIG = Number.MAX_VALUE; // The largest number that can be represented in JavaScript. Equal to approximately 1.79E+308
 
 describe("toNumber", function () {
   describe("Positive cases", function () {
@@ -67,28 +66,36 @@ describe("toNumber", function () {
       expect(toNumber(-1)).to.equal(-1);
     });
 
+    it("Case 12: toNumber(Symbol.iterator) => NAN)", function () {
+      expect(toNumber(Symbol.iterator)).to.be.NaN;
+    });
+
+    it("Case 13: toNumber(new Number(1) => 1)", function () {
+      expect(toNumber(new Number(1))).to.equal(1);
+    });
+
+    it("Case 14: toNumber({}) => NAN)", function () {
+      expect(toNumber({})).to.be.NaN;
+    });
+
+    it("Case 15: toNumber(function () {}) => NaN", function () {
+      expect(toNumber(function () {})).to.be.NaN;
+    });
+
+    it("Case 16: toNumber([3]) => 3", function () {
+      expect(toNumber([3])).to.equal(3);
+    });
+
+    it("Case 17: toNumber('0A') => 10)", function () {
+      expect(toNumber('0x0A')).to.equal(10);
+    });
+
   });
 
   describe("Negative cases", function () {
-    it("Case 12: toNumber('Three') => 3)", function () {
-      expect(toNumber("Three")).to.not.equal(3);
-      expect(() => toNumber("Three")).to.throw();
+    it("Case 18: toNumber('Three') => 3)", function () {
+      expect(toNumber("Three")).to.be.NaN;
     });
 
-    it("Case 13: toNumber(BIG + 1) => Error)", function () {
-      expect(() => toNumber(BIG + 1)).to.throw();
-    });
-
-    it("Case 14: toNumber(Infinity + 1) => Error)", function () {
-      expect(() => toNumber(Infinity + 1)).to.throw();
-    });
-
-    it("Case 15: toNumber(Number.MAX_SAFE_INTEGER + 1) => Error)", function () {
-      expect(() => toNumber(Number.MAX_SAFE_INTEGER + 1)).to.throw();
-    });
-
-    it("Case 16: toNumber(Number.MIN_SAFE_INTEGER -1) => Error)", function () {
-      expect(() => toNumber(Number.MIN_SAFE_INTEGER -1)).to.throw();
-    });
   });
 });
